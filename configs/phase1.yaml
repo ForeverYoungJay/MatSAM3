@@ -1,0 +1,15 @@
+project: matsam3-vl
+phase: 1
+architecture: material-llm-to-visual-prompt-sam3
+interface_dim: 256
+attention_heads: 8
+exemplars: [0, 1, 3, 5, 10]
+seeds: [0, 1, 2, 3, 4]
+loss:
+  segmentation: dice_focal
+  alignment_weight: 0.1
+  boundary_weight: 0.0
+training:
+  backbone: frozen
+  adapter: visual_prompt_translator
+  image_split: specimen_or_image_level

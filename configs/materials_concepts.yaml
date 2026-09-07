@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "concepts": {
+    "austenite": {
+      "scientific_terms": [
+        "austenite",
+        "retained austenite",
+        "gamma iron phase"
+      ],
+      "visual_prompts": [
+        "large smooth light-gray polygonal regions",
+        "broad equiaxed bright grains separated by thin dark boundaries",
+        "continuous light-gray matrix regions with polygonal morphology"
+      ],
+      "hard_negatives": ["martensite-austenite islands", "precipitates", "defects"]
+    },
+    "martensite-austenite": {
+      "scientific_terms": [
+        "martensite-austenite constituent",
+        "M-A constituent",
+        "martensite-austenite islands"
+      ],
+      "visual_prompts": [
+        "bright elongated island-like regions embedded in a darker matrix",
+        "small high-contrast irregular islands between larger matrix regions",
+        "discrete bright elongated patches distributed through the steel matrix"
+      ],
+      "hard_negatives": ["austenite matrix", "precipitates", "dark defects"]
+    },
+    "precipitate": {
+      "scientific_terms": [
+        "precipitate",
+        "precipitates",
+        "secondary-phase precipitate"
+      ],
+      "visual_prompts": [
+        "small particles",
+        "bright particles",
+        "small bright particles"
+      ],
+      "hard_negatives": ["matrix", "large grains", "dark defects"]
+    },
+    "defect": {
+      "scientific_terms": [
+        "microstructural defect",
+        "material defect",
+        "defect region"
+      ],
+      "visual_prompts": [
+        "dark irregular discontinuities that interrupt the surrounding microstructure",
+        "isolated high-contrast void-like or crack-like regions",
+        "irregular dark regions with sharp boundaries inside the material"
+      ],
+      "hard_negatives": ["precipitates", "austenite matrix", "grain interiors"]
+    },
+    "carbide-particle": {
+      "scientific_terms": [
+        "tungsten carbide particle",
+        "WC reinforcement particle",
+        "undissolved carbide particle"
+      ],
+      "visual_prompts": [
+        "large bright solid regions",
+        "large white irregular particles",
+        "broad high-contrast light regions with sharp boundaries"
+      ],
+      "hard_negatives": ["dark matrix", "gray boundary bands", "small bright particles"]
+    },
+    "dilution-band": {
+      "scientific_terms": [
+        "carbide dilution band",
+        "dilution band around a tungsten carbide particle",
+        "partially dissolved WC rim"
+      ],
+      "visual_prompts": [
+        "gray rim around large bright particles",
+        "continuous medium-gray border between bright particles and dark matrix",
+        "jagged gray halo surrounding large white regions"
+      ],
+      "hard_negatives": ["large bright carbide interiors", "dark matrix", "small bright islands"]
+    },
+    "reprecipitated-carbide": {
+      "scientific_terms": [
+        "reprecipitated carbide",
+        "reprecipitated tungsten carbide particles",
+        "secondary carbide phases formed after solidification"
+      ],
+      "visual_prompts": [
+        "small bright irregular islands in the dark matrix",
+        "discrete light-gray particles embedded in dark regions",
+        "clusters of small bright particles away from large bright regions"
+      ],
+      "hard_negatives": ["large carbide bodies", "gray boundary bands", "dark matrix"]
+    }
+  }
+}
