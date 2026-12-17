@@ -1,5 +1,13 @@
 # MatSAM3 | Figure plan and manuscript legends
 
+## Qualitative examples and method
+
+[Aachen comparison (PDF)](Aachen_comparison.pdf) · [MetalDAM comparison (PDF)](MetalDAM_comparison.pdf) · [Method (PDF)](MatSAM3_method.pdf) · [Method (SVG)](MatSAM3_method.svg)
+
+[showcase.py](showcase.py) draws the method diagram and the two comparison panels. The method can be regenerated independently with `from figures.showcase import method; method()`. The comparisons require the local archived inputs in `preview/` and `compare/`, excluded from Git. The Aachen prediction panels come from a JPEG montage and are for visual inspection only. The MetalDAM panel uses the original binary predictions and the class-1 reference. Its percentages measure foreground area over the annotated field.
+
+## Quantitative figures
+
 | Figure | Vector | Plot data |
 |---|---|---|
 | [1 · Prompt effects](Fig1_prompt_effects.png) | [SVG](Fig1_prompt_effects.svg) | [CSV](fig1_units.csv) |

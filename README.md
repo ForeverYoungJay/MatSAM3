@@ -11,12 +11,56 @@ together:
 2. **mask capacity** — whether SAM3 can delineate the phase once its location
    or appearance is known.
 
-## Selected results
+## Microscopy segmentation
+
+![Aachen IMG_00001 with its annotation and five segmentation outputs](figures/Aachen_comparison.png)
+
+**Aachen · IMG_00001.** White pixels mark foreground. The box and visual
+prompts recover much of the elongated region but miss the small detached
+region above it. The prototype prediction includes scattered regions
+outside the annotation. Text and ECMA show no visible foreground.
+
+These are archived previews from separate runs with different prompt inputs.
+The SAM2-style box uses SAM3’s interactive predictor. Box and exemplar modes
+can use annotation-derived guidance, so this example illustrates behavior
+under different inputs rather than a controlled ranking.
+
+<details>
+<summary>MetalDAM · When predictions cover almost none or all of the image</summary>
+
+![MetalDAM micrograph 39 with the austenite label and three nearly uniform predictions](figures/MetalDAM_comparison.png)
+
+**Micrograph 39.** Percentages give the fraction of foreground pixels in
+each mask, not IoU. The fixed prompt gives an empty mask, the VLM ensemble
+covers 99.72% of the field, and the box prediction covers the entire field.
+The reference shows austenite (class 1) over the same 1,024 × 703 pixels.
+The instrument footer is outside the labeled region.
+
+</details>
+
+## Method
+
+![Two diagnostic experiments with frozen SAM3 and a proposed materials adaptation pipeline](figures/MatSAM3_method.png)
+
+**a · Diagnostic experiments.** We compare scientific names with visual
+descriptions on the same image. A separate experiment gives SAM3 a box
+around the largest annotated component. Comparing local and full-class
+overlap reveals whether SAM3 can trace one instance and how much of the
+phase it retrieves across the image.
+
+**b · Proposed adaptation.** The [semantic adapter](matsam3/semantic_adapter.py)
+projects a material embedding into a gated residual for each valid language
+token. It is implemented separately and has yet to be integrated into
+default inference. The optional boundary refiner is a proposed extension.
+
+[Method diagram (PDF)](figures/MatSAM3_method.pdf) · [Editable SVG](figures/MatSAM3_method.svg) · [Baseline inference](scripts/run_emps_baseline.py)
+
+## Quantitative results
 
 These pilot experiments evaluate **frozen SAM3**. The proposed materials
 adapter and morphology refiner have not been evaluated in these runs.
 
-[All four figures (PDF)](figures/MatSAM3_figures.pdf) · [Figures and data](figures/README.md) · [Experiment notes](results/MILESTONE_0_DECISION.md)
+[Four quantitative figures (PDF)](figures/MatSAM3_figures.pdf) · [Figures and data](figures/README.md) · [Experiment notes](results/MILESTONE_0_DECISION.md)
 
 ### How well does a box identify the rest of the phase?
 
