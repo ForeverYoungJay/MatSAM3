@@ -23,3 +23,7 @@ results/**/per_prompt.jsonl
 results/**/per_sample.csv
 results/**/per_sample.jsonl
 results/**/*.json
+
+# Local figure audit logs and bundles containing raw evaluation outputs
+/figures/qa/
+/figures/*.zip

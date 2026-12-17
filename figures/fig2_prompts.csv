@@ -1,0 +1,13 @@
+target,prompt_family,prompt_index,prompt,sem600,sem700,sem800,sem1000
+Carbide dilution band,scientific,0,carbide dilution band,0.0,0.0,0.0,0.0
+Carbide dilution band,scientific,1,dilution band around a tungsten carbide particle,0.0,0.0,0.0,0.0
+Carbide dilution band,scientific,2,partially dissolved WC rim,0.11915121140642453,0.05143707910590509,0.11506347947866885,0.049950501001669145
+Carbide dilution band,visual,0,gray rim around large bright particles,0.0,0.0,0.0,0.0
+Carbide dilution band,visual,1,continuous medium-gray border between bright particles and dark matrix,0.0,0.0,0.0,0.0
+Carbide dilution band,visual,2,jagged gray halo surrounding large white regions,0.20069193921263306,0.2381858950671077,0.1449687932328833,0.25823899405467016
+Reprecipitated carbide,scientific,0,reprecipitated carbide,0.0,0.0,0.0,0.0
+Reprecipitated carbide,scientific,1,reprecipitated tungsten carbide particles,0.0,0.0,0.0,0.0
+Reprecipitated carbide,scientific,2,secondary carbide phases formed after solidification,0.08068143166319322,0.17109907641893818,0.08611191516202625,0.09685951721464985
+Reprecipitated carbide,visual,0,small bright irregular islands in the dark matrix,0.03752689578766688,0.0987870009402016,0.05918577347255008,0.08855655444992339
+Reprecipitated carbide,visual,1,discrete light-gray particles embedded in dark regions,0.0,0.0,0.0,0.0
+Reprecipitated carbide,visual,2,clusters of small bright particles away from large bright regions,0.0,0.0,0.0,0.0

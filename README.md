@@ -11,10 +11,45 @@ together:
 2. **mask capacity** — whether SAM3 can delineate the phase once its location
    or appearance is known.
 
-The current evidence supports a shared Materials Semantic Adapter, followed by
-a conditional morphology-aware refiner for thin boundary phases. Compact
-reprecipitated-carbide instances reach a GT-box oracle IoU of 0.7985, whereas
-thin carbide dilution bands reach only 0.5490.
+## Selected results
+
+These pilot experiments evaluate **frozen SAM3**. The proposed materials
+adapter and morphology refiner have not been evaluated in these runs.
+
+[All four figures (PDF)](figures/MatSAM3_figures.pdf) · [Figures and data](figures/README.md) · [Experiment notes](results/MILESTONE_0_DECISION.md)
+
+### How well does a box identify the rest of the phase?
+
+For reprecipitated carbide, the highest-scoring mask reached **0.7903 IoU**
+against the boxed particle and **0.1348 IoU** against all particles of that
+class in the crop. For dilution bands, even selecting the best candidate
+using the reference mask yielded only **0.5490 local IoU**.
+
+![Local and full-class IoU for each Ni–WC parent image under a ground-truth box prompt](figures/Fig3_box_diagnostic.png)
+
+Each box encloses the largest annotated component. The four parent images
+contribute equally to the mean. The 45 overlapping crops per target come
+from those four images, so the results are exploratory. Both the box and
+the best-candidate score use ground truth.
+
+### When do visual descriptions help?
+
+On MetalDAM austenite, visual descriptions improved mean IoU by **0.1749**
+over scientific names. Even the best description per image fell **0.1926**
+below the baseline that labels every pixel as foreground.
+
+![Paired prompt differences and comparison with an all-foreground mask, with bootstrap intervals](figures/Fig1_prompt_effects.png)
+
+<details>
+<summary>See the exact prompts and their scores on Ni–WC</summary>
+
+For each target, only one of the three visual descriptions produced
+nonzero overlap at a score threshold of 0.1. Each column represents a
+parent image, with IoU averaged across its crops.
+
+![Prompt wording and mean IoU by parent image for two carbide targets](figures/Fig2_prompt_sensitivity.png)
+
+</details>
 
 ## Milestone 0: terminology-gap benchmark
 
@@ -47,7 +82,7 @@ PYTHONPATH=.:sam3 python scripts/eval_oracle_box.py \
   --output-dir results/niwc_dilution_band_oracle
 ```
 
-| Concept | Visual-text IoU | Best boxed-component IoU | Diagnosis |
+| Concept | Best visual IoU per parent | Best boxed-component IoU | Diagnosis |
 |---|---:|---:|---|
 | Carbide dilution band | 0.2105 | 0.5490 | grounding and boundary-mask bottlenecks |
 | Reprecipitated carbide | 0.0710 | 0.7985 | primarily grounding/retrieval bottleneck |
