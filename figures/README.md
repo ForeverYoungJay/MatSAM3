@@ -4,7 +4,11 @@
 
 [Aachen comparison (PDF)](Aachen_comparison.pdf) · [MetalDAM comparison (PDF)](MetalDAM_comparison.pdf) · [Method (PDF)](MatSAM3_method.pdf) · [Method (SVG)](MatSAM3_method.svg)
 
-[showcase.py](showcase.py) draws the method diagram and the two comparison panels. The method can be regenerated independently with `from figures.showcase import method; method()`. The comparisons require the local archived inputs in `preview/` and `compare/`, excluded from Git. The Aachen prediction panels come from a JPEG montage and are for visual inspection only. The MetalDAM panel uses the original binary predictions and the class-1 reference. Its percentages measure foreground area over the annotated field.
+[Visual overview](MatSAM3_visual.png) · [PDF](MatSAM3_visual.pdf) · [SVG](MatSAM3_visual.svg)
+
+Run `python figures/method.py --export` to regenerate the visual and labeled diagrams from the tracked Aachen montage. The foreground outlines and masks are display overlays derived from the archived panels at half intensity. The box illustrates the annotation extent. Token grids, network widths and colors are schematic. The dashed section depicts a proposed integration, with no adapter predictions shown.
+
+[showcase.py](showcase.py) also draws the two comparison panels. The comparisons require the local archived inputs in `preview/` and `compare/`, excluded from Git. The Aachen prediction panels come from a JPEG montage and are for visual inspection only. The MetalDAM panel uses the original binary predictions and the class-1 reference. Its percentages measure foreground area over the annotated field.
 
 ## Quantitative figures
 

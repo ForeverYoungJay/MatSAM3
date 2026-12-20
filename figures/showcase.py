@@ -3,7 +3,6 @@ from pathlib import Path
 import matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
 import numpy as np
 from PIL import Image
 
@@ -58,38 +57,10 @@ def comparisons():
             fig.text(.1+j*.199,.055,f'{(a>0).mean():.2%} foreground',ha='center',fontsize=7.5)
     save(fig,'MetalDAM_comparison')
 
-def method():
-    fig=page(92)
-    ax=fig.add_axes([0,0,1,1],xlim=(0,100),ylim=(0,50))
-    ax.axis('off')
-    def text(x,y,t,size=8,c=ink,bold=False,ha='left'):
-        ax.text(x,y,t,fontsize=size,color=c,weight='bold' if bold else 'normal',ha=ha,va='center')
-    def box(x,y,w,h,t,sub,c,bg,dashed=False):
-        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=1',
-                     fc=bg,ec=c,lw=.8,ls='--' if dashed else '-'))
-        text(x+w/2,y+h/2+1.35,t,8.1,c,True,'center')
-        text(x+w/2,y+h/2-1.35,sub,7.1,ink,False,'center')
-    def arrow(x,y,x2,y2,c=ink):
-        ax.annotate('',xy=(x2,y2),xytext=(x,y),arrowprops=dict(arrowstyle='-|>',lw=.95,color=c,shrinkA=1,shrinkB=1))
-    text(1,47.8,'a    Frozen SAM3 diagnostics',10,ink,True)
-    text(99,47.8,'Separate runs on the same micrograph',7.5,ink,False,'right')
-    for y,c,bg,left,mid,right in [
-        (34.5,blue,'#ECF5FD',('Text prompts','Phase names or descriptions'),('SAM3 text prompting','Rank masks and filter by score'),('Concept retrieval','Full-class IoU and prompt gap')),
-        (22.5,teal,'#E8F6F2',('Reference box','Largest annotated component'),('SAM3 box prompting','Rank candidate masks'),('Local delineation','Top-1 and best component IoU'))]:
-        for x,w,(t,s) in [(1,28,left),(36,28,mid),(71,28,right)]:
-            box(x,y,w,9,t,s,c,bg)
-        arrow(29,y+4.5,36,y+4.5,c)
-        arrow(64,y+4.5,71,y+4.5,c)
-    ax.plot([1,99],[19.8]*2,color='#C7D2DD',lw=.75)
-    text(1,17,'b    Proposed adaptation',10,ink,True)
-    text(99,17,'Pending end-to-end evaluation',7.5,rust,True,'right')
-    for x,t,s in [(1,'Semantic adapter','Gated residual on text tokens'),(36,'Frozen SAM3','Image and adapted text'),(71,'Optional refinement','Thin phase boundaries')]:
-        box(x,5,28,9,t,s,rust,'#FFF4EA',True)
-    arrow(29,9.5,36,9.5,rust)
-    arrow(64,9.5,71,9.5,rust)
-    text(1,2,'Adapted tokens  =  text tokens  +  sigmoid(gate(m)) × LayerNorm(MLP(m))',7.4,ink,True)
-    text(99,2,'m = material embedding',7.4,ink,False,'right')
-    save(fig,'MatSAM3_method')
+if __package__:
+    from .method import method
+else:
+    from method import method
 
 if __name__=='__main__':
     method()

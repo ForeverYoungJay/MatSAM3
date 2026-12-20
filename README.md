@@ -40,20 +40,20 @@ The instrument footer is outside the labeled region.
 
 ## Method
 
-![Two diagnostic experiments with frozen SAM3 and a proposed materials adaptation pipeline](figures/MatSAM3_method.png)
+![Aachen micrograph encoded by frozen SAM3 with separate text and box inputs, followed by a schematic of the proposed gated adapter](figures/MatSAM3_visual.png)
 
-**a · Diagnostic experiments.** We compare scientific names with visual
-descriptions on the same image. A separate experiment gives SAM3 a box
-around the largest annotated component. Comparing local and full-class
-overlap reveals whether SAM3 can trace one instance and how much of the
-phase it retrieves across the image.
+**Top · Frozen SAM3.** The two paths show separate runs on Aachen IMG_00001.
+Dashed yellow contours trace the annotation. The text run gives an empty
+mask (upper right). The visual prompt recovers part of the phase in turquoise
+(lower right). The box illustrates the reference extent. The overlays use
+archived previews and the feature grids are schematic.
 
-**b · Proposed adaptation.** The [semantic adapter](matsam3/semantic_adapter.py)
-projects a material embedding into a gated residual for each valid language
-token. It is implemented separately and has yet to be integrated into
-default inference. The optional boundary refiner is a proposed extension.
+**Bottom · Proposed integration.** A material embedding feeds a projection
+and a sigmoid gate. Their elementwise product is added to each valid text
+token before SAM3 inference. The [adapter](matsam3/semantic_adapter.py)
+is implemented separately. The predictions above use the original model.
 
-[Method diagram (PDF)](figures/MatSAM3_method.pdf) · [Editable SVG](figures/MatSAM3_method.svg) · [Baseline inference](scripts/run_emps_baseline.py)
+[PDF](figures/MatSAM3_visual.pdf) · [Editable SVG](figures/MatSAM3_visual.svg) · [Labeled version](figures/MatSAM3_method.pdf) · [Baseline inference](scripts/run_emps_baseline.py)
 
 ## Quantitative results
 
