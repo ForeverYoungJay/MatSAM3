@@ -13,21 +13,25 @@ together:
 
 ## Method
 
-![Proposed MatSAM3 architecture. MatSciBERT and Qwen2.5-VL feed a gated semantic adapter, followed by frozen SAM3, prototype retrieval and boundary refinement.](figures/MatSAM3_architecture.png)
+![Proposed MatSAM3 method. MatSciBERT encodes a carbide dilution band, while Qwen2.5-VL describes its visible rim. The gated adapter combines both paths for frozen SAM3.](figures/MatSAM3_method.png)
 
-[Vector PDF](figures/MatSAM3_architecture.pdf) · [Editable SVG](figures/MatSAM3_architecture.svg) · [Drawing script](figures/architecture.py)
+[Vector PDF](figures/MatSAM3_method.pdf) · [Editable SVG](figures/MatSAM3_method.svg) · [Drawing script](figures/method.py)
 
-**Proposed architecture.** MatSciBERT encodes the phase name. Qwen2.5-VL
-takes the same name and the micrograph and describes visible features.
-For example, a carbide dilution band might appear as a jagged gray rim
-around a bright grain. The wording, microstructures and masks in the diagram
-are illustrations. The full pipeline has yet to be evaluated.
+**From phase name to visual description.** MatSciBERT encodes the term
+*carbide dilution band* and pools its token embeddings into a material
+vector. In parallel, Qwen2.5-VL reads the same term and the micrograph.
+It can describe the target as “jagged gray rims around bright grains.”
+The SAM3 text encoder turns that description into language tokens.
 
-| Module | Role | Current status |
-| --- | --- | --- |
-| **01 · MSA** — Materials Semantic Adapter | Gate the projected material embedding and add it to the SAM3 text tokens for the visual description. | [Adapter](matsam3/semantic_adapter.py) implemented separately. MatSciBERT integration proposed. |
-| **02 · PCR** — Prototype-based Concept Retrieval | Use a confident region as a prototype to find similar regions in the dense image features and prompt SAM3 again. | [Exemplar-based proposal code](matsam3/prototype_prompt.py) exists. Automatic seed selection proposed. |
-| **03 · MAR** — Morphology-aware Refinement | Refine thin boundaries where a coarse mask misses the contour. | Proposed for boundary-like phases. |
+**Materials Semantic Adapter (MSA).** The material vector drives a projection
+and a sigmoid gate. Their elementwise product is added to each valid language
+token. Frozen SAM3 combines these adapted tokens with image features to
+predict the mask.
+
+The [prompt generator](scripts/generate_material_prompts.py) and
+[adapter](matsam3/semantic_adapter.py) exist separately. MatSciBERT integration
+and end-to-end evaluation are pending. The example phrase, token grids and
+mask are illustrative.
 
 <details>
 <summary>Existing frozen-SAM3 workflow and Aachen example</summary>
@@ -45,7 +49,7 @@ and a sigmoid gate. Their elementwise product is added to each valid text
 token before SAM3 inference. The [adapter](matsam3/semantic_adapter.py)
 is implemented separately. The predictions above use the original model.
 
-[PDF](figures/MatSAM3_visual.pdf) · [Editable SVG](figures/MatSAM3_visual.svg) · [Labeled version](figures/MatSAM3_method.pdf) · [Baseline inference](scripts/run_emps_baseline.py)
+[PDF](figures/MatSAM3_visual.pdf) · [Editable SVG](figures/MatSAM3_visual.svg) · [Baseline inference](scripts/run_emps_baseline.py)
 
 </details>
 

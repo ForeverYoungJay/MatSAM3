@@ -1,20 +1,26 @@
 # MatSAM3 | Figure plan and manuscript legends
 
-## Proposed MatSAM3 architecture
+## Proposed MatSAM3 method
 
-![Dual-encoder architecture with MSA, PCR and MAR](MatSAM3_architecture.png)
+![Phase encoding and image-conditioned visual description fused by a gated semantic adapter](MatSAM3_method.png)
 
-[PDF](MatSAM3_architecture.pdf) · [SVG](MatSAM3_architecture.svg) · [Source](architecture.py)
+[PDF](MatSAM3_method.pdf) · [SVG](MatSAM3_method.svg) · [Source](method.py)
 
-Run `python figures/architecture.py --export` with NumPy, Matplotlib and Pillow. This standalone drawing uses vector illustrations throughout. The example phrase, token values and masks are schematic. Follow the top row from left to right and the bottom row from right to left. The turquoise bands indicate target regions, yellow boxes show candidate locations and the dashed yellow line illustrates a coarse contour. The figure depicts a proposed integration, separate from the measured baseline results.
+Run `python figures/method.py --export` with NumPy, Matplotlib and Pillow.
+The purple path pools MatSciBERT token embeddings for the phase name.
+The green path uses Qwen2.5-VL to describe the target in the micrograph,
+then encodes that description with SAM3. The projected material vector
+is gated and added to the valid text tokens. The lower path supplies
+image features to frozen SAM3. All microstructures, feature values,
+wording and masks illustrate the proposed integration.
 
 ## Qualitative examples and method
 
-[Aachen comparison (PDF)](Aachen_comparison.pdf) · [MetalDAM comparison (PDF)](MetalDAM_comparison.pdf) · [Method (PDF)](MatSAM3_method.pdf) · [Method (SVG)](MatSAM3_method.svg)
+[Aachen comparison (PDF)](Aachen_comparison.pdf) · [MetalDAM comparison (PDF)](MetalDAM_comparison.pdf)
 
 [Visual overview](MatSAM3_visual.png) · [PDF](MatSAM3_visual.pdf) · [SVG](MatSAM3_visual.svg)
 
-Run `python figures/method.py --export` to regenerate the visual and labeled diagrams from the tracked Aachen montage. The foreground outlines and masks are display overlays derived from the archived panels at half intensity. The box illustrates the annotation extent. Token grids, network widths and colors are schematic. The dashed section depicts a proposed integration, with no adapter predictions shown.
+Run `python figures/baseline.py --export` to regenerate the historical baseline diagram from the tracked Aachen montage. The foreground outlines and masks are display overlays derived from the archived panels at half intensity. The box illustrates the annotation extent. Token grids, network widths and colors are schematic. The dashed section depicts a proposed integration, with no adapter predictions shown.
 
 [showcase.py](showcase.py) also draws the two comparison panels. The comparisons require the local archived inputs in `preview/` and `compare/`, excluded from Git. The Aachen prediction panels come from a JPEG montage and are for visual inspection only. The MetalDAM panel uses the original binary predictions and the class-1 reference. Its percentages measure foreground area over the annotated field.
 
