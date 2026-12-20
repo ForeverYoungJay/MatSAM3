@@ -11,6 +11,44 @@ together:
 2. **mask capacity** — whether SAM3 can delineate the phase once its location
    or appearance is known.
 
+## Method
+
+![Proposed MatSAM3 architecture. MatSciBERT and Qwen2.5-VL feed a gated semantic adapter, followed by frozen SAM3, prototype retrieval and boundary refinement.](figures/MatSAM3_architecture.png)
+
+[Vector PDF](figures/MatSAM3_architecture.pdf) · [Editable SVG](figures/MatSAM3_architecture.svg) · [Drawing script](figures/architecture.py)
+
+**Proposed architecture.** MatSciBERT encodes the phase name. Qwen2.5-VL
+takes the same name and the micrograph and describes visible features.
+For example, a carbide dilution band might appear as a jagged gray rim
+around a bright grain. The wording, microstructures and masks in the diagram
+are illustrations. The full pipeline has yet to be evaluated.
+
+| Module | Role | Current status |
+| --- | --- | --- |
+| **01 · MSA** — Materials Semantic Adapter | Gate the projected material embedding and add it to the SAM3 text tokens for the visual description. | [Adapter](matsam3/semantic_adapter.py) implemented separately. MatSciBERT integration proposed. |
+| **02 · PCR** — Prototype-based Concept Retrieval | Use a confident region as a prototype to find similar regions in the dense image features and prompt SAM3 again. | [Exemplar-based proposal code](matsam3/prototype_prompt.py) exists. Automatic seed selection proposed. |
+| **03 · MAR** — Morphology-aware Refinement | Refine thin boundaries where a coarse mask misses the contour. | Proposed for boundary-like phases. |
+
+<details>
+<summary>Existing frozen-SAM3 workflow and Aachen example</summary>
+
+![Aachen micrograph encoded by frozen SAM3 with separate text and box inputs, followed by a schematic of the proposed gated adapter](figures/MatSAM3_visual.png)
+
+**Top · Frozen SAM3.** The two paths show separate runs on Aachen IMG_00001.
+Dashed yellow contours trace the annotation. The text run gives an empty
+mask (upper right). The visual prompt recovers part of the phase in turquoise
+(lower right). The box illustrates the reference extent. The overlays use
+archived previews and the feature grids are schematic.
+
+**Bottom · Proposed integration.** A material embedding feeds a projection
+and a sigmoid gate. Their elementwise product is added to each valid text
+token before SAM3 inference. The [adapter](matsam3/semantic_adapter.py)
+is implemented separately. The predictions above use the original model.
+
+[PDF](figures/MatSAM3_visual.pdf) · [Editable SVG](figures/MatSAM3_visual.svg) · [Labeled version](figures/MatSAM3_method.pdf) · [Baseline inference](scripts/run_emps_baseline.py)
+
+</details>
+
 ## Microscopy segmentation
 
 ![Aachen IMG_00001 with its annotation and five segmentation outputs](figures/Aachen_comparison.png)
@@ -37,23 +75,6 @@ The reference shows austenite (class 1) over the same 1,024 × 703 pixels.
 The instrument footer is outside the labeled region.
 
 </details>
-
-## Method
-
-![Aachen micrograph encoded by frozen SAM3 with separate text and box inputs, followed by a schematic of the proposed gated adapter](figures/MatSAM3_visual.png)
-
-**Top · Frozen SAM3.** The two paths show separate runs on Aachen IMG_00001.
-Dashed yellow contours trace the annotation. The text run gives an empty
-mask (upper right). The visual prompt recovers part of the phase in turquoise
-(lower right). The box illustrates the reference extent. The overlays use
-archived previews and the feature grids are schematic.
-
-**Bottom · Proposed integration.** A material embedding feeds a projection
-and a sigmoid gate. Their elementwise product is added to each valid text
-token before SAM3 inference. The [adapter](matsam3/semantic_adapter.py)
-is implemented separately. The predictions above use the original model.
-
-[PDF](figures/MatSAM3_visual.pdf) · [Editable SVG](figures/MatSAM3_visual.svg) · [Labeled version](figures/MatSAM3_method.pdf) · [Baseline inference](scripts/run_emps_baseline.py)
 
 ## Quantitative results
 

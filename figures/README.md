@@ -1,5 +1,13 @@
 # MatSAM3 | Figure plan and manuscript legends
 
+## Proposed MatSAM3 architecture
+
+![Dual-encoder architecture with MSA, PCR and MAR](MatSAM3_architecture.png)
+
+[PDF](MatSAM3_architecture.pdf) · [SVG](MatSAM3_architecture.svg) · [Source](architecture.py)
+
+Run `python figures/architecture.py --export` with NumPy, Matplotlib and Pillow. This standalone drawing uses vector illustrations throughout. The example phrase, token values and masks are schematic. Follow the top row from left to right and the bottom row from right to left. The turquoise bands indicate target regions, yellow boxes show candidate locations and the dashed yellow line illustrates a coarse contour. The figure depicts a proposed integration, separate from the measured baseline results.
+
 ## Qualitative examples and method
 
 [Aachen comparison (PDF)](Aachen_comparison.pdf) · [MetalDAM comparison (PDF)](MetalDAM_comparison.pdf) · [Method (PDF)](MatSAM3_method.pdf) · [Method (SVG)](MatSAM3_method.svg)
