@@ -11,8 +11,11 @@ The purple path pools MatSciBERT token embeddings for the phase name.
 The green path uses Qwen2.5-VL to describe the target in the micrograph,
 then encodes that description with SAM3. The projected material vector
 is gated and added to the valid text tokens. The lower path supplies
-image features to frozen SAM3. All microstructures, feature values,
-wording and masks illustrate the proposed integration.
+image features to frozen SAM3. The input, detail and overlays use the archived Aachen IMG_00001 comparison.
+The target follows the project label in `scripts/prepare_aachen_masks.py`.
+Yellow shows the reference annotation and turquoise shows the SAM3 visual-prompt
+baseline. The token grids and example wording are illustrative. No output from
+the proposed combined model is shown.
 
 ## Qualitative examples and method
 

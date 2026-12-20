@@ -1,4 +1,4 @@
-"""Proposed MatSAM3 architecture. All microstructures are vector illustrations."""
+"""Proposed MatSAM3 architecture. Aachen IMG_00001 panels from the archived comparison."""
 from pathlib import Path
 import sys
 import numpy as np
@@ -59,20 +59,20 @@ def method(export=True):
         for t in [angle,angle+np.pi/2]:
             v=1.5*np.array([np.cos(t),np.sin(t)])
             line([np.array([x,y])-v,np.array([x,y])+v],blue,1,z=6)
-    def crystal(x,y,r,idx,scale=1):
-        a=np.linspace(0,2*np.pi,120)
-        rad=r*scale*(1+.11*np.cos(3*a+idx)+.06*np.sin(6*a-idx)+.035*np.cos(13*a))
-        return np.stack((x+rad*np.cos(a),y+rad*.82*np.sin(a)),1)
-    def field(x,y,w,h,mode='raw'):
-        rect(x,y,w,h,'#29394A',r=.65)
-        rng=np.random.default_rng(478)
-        for _ in range(165):
-            u,v=rng.uniform(.03,.97,2)
-            rect(x+u*w,y+v*h,w*.006,w*.006,'#627485')
-        for i,(u,v,r) in enumerate([(.28,.64,.176),(.74,.73,.126),(.66,.29,.139),(.22,.18,.066),(.49,.88,.038),(.91,.45,.04)]):
-            a,b,d=x+u*w,y+v*h,r*min(w,h*1.28)
-            poly(crystal(a,b,d,i,1.24),mint if mode=='all' else '#8B99A4')
-            poly(crystal(a,b,d,i),'#F5F6F6')
+    montage=np.asarray(Image.open(out/'Aachen_comparison.png').convert('L'))
+    assert montage.shape==(755,2161)
+    image=montage[78:708,15:855]
+    gt=montage[62:362,889:1289]>127
+    pred=montage[433:733,889:1289]>127
+    def micrograph(x,y,w,mask=None,color=mint):
+        h=.75*w
+        ax.imshow(image,cmap='gray',extent=(x,x+w,y,y+h),vmin=0,vmax=255,
+                  interpolation='bilinear',aspect='auto',zorder=2)
+        if mask is not None:
+            X=np.linspace(x,x+w,400)
+            Y=np.linspace(y+h,y,300)
+            ax.contourf(X,Y,mask.astype(float),levels=[.5,1.5],colors=[color],alpha=.78,zorder=4)
+            ax.contour(X,Y,mask.astype(float),levels=[.5],colors=['white'],linewidths=.36,zorder=5)
 
     def encoder(x,y,c,visual=False):
         for k in range(3):
@@ -86,15 +86,15 @@ def method(export=True):
     txt(2,127,'MatSAM3',ink,11,ha='left')
     txt(25,127,'Proposed semantic adaptation',ink,7.5,False,'left')
     rect(2,104,31,14,'#F1F0F9',purple,1.7)
-    txt(17.5,113.5,'Carbide',purple,8.2)
-    txt(17.5,108.5,'dilution band',purple,8.2)
+    txt(17.5,113.5,'Martensite–',purple,8.2)
+    txt(17.5,108.5,'austenite',purple,8.2)
     txt(17.5,99.8,'Phase name',purple,7)
-    field(2,54,31,23)
-    txt(17.5,80.5,'Micrograph',ink,7.2)
+    micrograph(1,53,34)
+    txt(18,82,'Aachen · IMG_00001',ink,7.2)
     arrow((33,111),(44,111),c=purple)
     arrow((38,111),(38,83),(44,83),c=purple)
     circ(38,111,.75,purple)
-    arrow((33,65),(41,65),(41,78),(44,78),c=teal)
+    arrow((35,65),(41,65),(41,78),(44,78),c=teal)
     encoder(46,106,purple)
     txt(55.5,120,'MatSciBERT',purple,8.3)
     encoder(46,75,teal,True)
@@ -110,24 +110,16 @@ def method(export=True):
     txt(75,102.8,'Tokens',purple,6.8)
     txt(86,116.8,'Pool',purple,6.6)
     txt(96,102.8,'Embedding',purple,6.8)
-    # Match concrete visual attributes to the example description.
+    # A zoom of the same field illustrates the wording, not a model attention map.
     arrow((66.3,80),(69,80),c=teal)
     rect(70,60,32,36,'#ECF9F6',teal,1.5)
-    for j,(x,word) in enumerate([(71.5,'Gray'),(81.8,'Jagged'),(92.1,'Rim')]):
-        rect(x,83,8.6,9.6,'#29394A',r=.7)
-        if j==0:
-            for i,color in enumerate(['#586777','#97A4B1','#F5F6F6']):
-                rect(x+1,84.1+2.5*i,6.6,2.45,color,z=3)
-        elif j==1:
-            line([(x+.8+k*.875,87.6+v) for k,v in enumerate([-2,1,0,2,-1,0,-1.7,1.8,1])],mint,1.2)
-        else:
-            poly(crystal(x+4.25,87.8,3.45,1),mint)
-            poly(crystal(x+4.25,87.8,2.5,1),'#F5F6F6')
-        txt(x+4.3,80.2,word,teal,6.45)
-    arrow((86,77.8),(86,74.8),c=teal)
-    txt(86,71.5,'“Jagged gray rims',teal,7.1)
-    txt(86,66.5,'around bright grains”',teal,7.1)
-    txt(86,56.5,'Visual description',teal,7)
+    ax.imshow(image[85:285,60:760],cmap='gray',extent=(71.5,100.5,84.5,92.8),
+              vmin=0,vmax=255,interpolation='bilinear',aspect='auto',zorder=3)
+    txt(86,81,'Example description',teal,7)
+    arrow((86,78.8),(86,76.3),c=teal)
+    txt(86,73,'“Elongated islands',teal,7.1)
+    txt(86,68.8,'in the upper part',teal,7.1)
+    txt(86,64.6,'of the image”',teal,7.1)
     arrow((102.5,111),(111,111),c=purple)
     arrow((102,69),(111,69),c=teal)
     panel(106,55,75.5,76,'MSA','Materials Semantic Adapter',blue,'#F0F7FD')
@@ -168,28 +160,31 @@ def method(export=True):
     txt(169.5,60,'Fused tokens',blue,6.7)
 
     # The image bypasses the language adapter.
-    arrow((17.5,54),(17.5,34),(36,34))
-    rect(37,24,32,20,'#EBF1F7',r=2)
-    encoder(43.5,31,ink)
-    txt(53,27.5,'Image encoder',ink,7)
-    arrow((70,34),(78,34))
+    arrow((18,53),(18,34),(26,34))
+    rect(27,24,25,20,'#EBF1F7',r=2)
+    encoder(30,31,ink)
+    txt(39.5,27.5,'Image encoder',ink,7)
+    arrow((53,34),(57,34))
     for j in range(3):
-        x=79+j*3
+        x=58+j*3
         poly([(x,25),(x+12,29),(x+12,43),(x,39)],['#203855','#497CA7','#8CC4DE'][j],'white')
-    txt(88,21.5,'Image features',ink,7)
-    arrow((98,34),(108,34))
-    arrow((169.5,57),(169.5,50),(125,50),(125,45),c=blue)
-    rect(109,24,32,20,ink,r=2)
-    txt(125,28,'Frozen SAM3','white',7.8)
+    txt(67,21.5,'Image features',ink,7)
+    arrow((77,34),(81,34))
+    arrow((169.5,57),(169.5,50.5),(96,50.5),(96,45),c=blue)
+    rect(82,24,28,20,ink,r=2)
+    txt(96,28,'Frozen SAM3','white',7.8)
     for th in np.arange(6)*np.pi/3:
         v=np.array([np.cos(th),np.sin(th)])
-        p=np.array([125,36.5])
+        p=np.array([96,36.5])
         line([p,p+v*5],'white',1)
         for sign in [-1,1]:
             line([p+3*v,p+4.3*v+sign*1.4*np.array([-v[1],v[0]])],'white',.7)
-    arrow((142,34),(149,34))
-    field(150,22.5,31,23,'all')
-    txt(165.5,19.3,'Illustrative mask',teal,7)
+    line([(114,17.8),(114,47.5)],'#9AACBD',.7,'--')
+    txt(148,46.5,'Aachen  /  archived baseline',ink,7.4)
+    micrograph(117,22,31,gt,'#FFD35D')
+    micrograph(150,22,31,pred)
+    txt(132.5,19.2,'Ground truth',ink,7)
+    txt(165.5,19.2,'SAM3 visual prompt',teal,6.8)
     path=qa/(name+'.png')
     f.savefig(path,dpi=145)
     Image.open(path).convert('L').save(qa/(name+'_gray.png'))

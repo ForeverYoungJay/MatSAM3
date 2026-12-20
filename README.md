@@ -13,14 +13,14 @@ together:
 
 ## Method
 
-![Proposed MatSAM3 method. MatSciBERT encodes a carbide dilution band, while Qwen2.5-VL describes its visible rim. The gated adapter combines both paths for frozen SAM3.](figures/MatSAM3_method.png)
+![Proposed MatSAM3 method. MatSciBERT encodes martensite–austenite while Qwen2.5-VL describes the Aachen micrograph. The gated adapter combines both paths for frozen SAM3.](figures/MatSAM3_method.png)
 
 [Vector PDF](figures/MatSAM3_method.pdf) · [Editable SVG](figures/MatSAM3_method.svg) · [Drawing script](figures/method.py)
 
 **From phase name to visual description.** MatSciBERT encodes the term
-*carbide dilution band* and pools its token embeddings into a material
+*martensite–austenite* and pools its token embeddings into a material
 vector. In parallel, Qwen2.5-VL reads the same term and the micrograph.
-It can describe the target as “jagged gray rims around bright grains.”
+“Elongated islands in the upper part of the image” is an illustrative description, not a recorded Qwen response.
 The SAM3 text encoder turns that description into language tokens.
 
 **Materials Semantic Adapter (MSA).** The material vector drives a projection
@@ -30,8 +30,9 @@ predict the mask.
 
 The [prompt generator](scripts/generate_material_prompts.py) and
 [adapter](matsam3/semantic_adapter.py) exist separately. MatSciBERT integration
-and end-to-end evaluation are pending. The example phrase, token grids and
-mask are illustrative.
+and end-to-end evaluation are pending. The separate Aachen IMG_00001 inset
+shows the archived annotation (yellow) and the original SAM3 visual-prompt
+prediction (turquoise). Neither mask comes from the proposed adapter.
 
 <details>
 <summary>Existing frozen-SAM3 workflow and Aachen example</summary>
